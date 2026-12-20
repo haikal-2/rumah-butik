@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply bg-noir-900 text-noir-50 font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  ::selection {
+    @apply bg-gold-400 text-noir-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-noir-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold-500;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold-400 text-noir-900 font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:bg-gold-300 hover:shadow-lg hover:shadow-gold-400/30 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline-gold {
+    @apply border border-gold-400 text-gold-400 font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:bg-gold-400 hover:text-noir-900 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-noir-200 font-medium px-4 py-2 rounded-lg transition-all duration-300 hover:bg-noir-700 hover:text-white active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-noir-800 border border-noir-600 text-noir-50 rounded-lg px-4 py-3 transition-all duration-200 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 placeholder-noir-400;
+  }
+
+  .card {
+    @apply bg-noir-800 border border-noir-700 rounded-xl overflow-hidden transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:border-gold-500 hover:shadow-xl hover:shadow-gold-400/10 hover:-translate-y-1;
+  }
+
+  .skeleton {
+    @apply bg-gradient-to-r from-noir-700 via-noir-600 to-noir-700 bg-[length:1000px_100%] animate-shimmer rounded;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-noir-900/80 backdrop-blur-md border border-noir-700/50;
+  }
+}
